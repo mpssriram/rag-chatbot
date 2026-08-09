@@ -1,0 +1,7 @@
+supervised learning is a training style which is used in training a model on prerequisties where the model is given both question or query 
+and the correct answer for it. Then the model needs to recognize the pattern from the given data and the model has to adjust it's parameters for it
+
+regression is subset of supervised learning where it is used to train model on numbers
+
+classifications is a subset of supervised learning where it is used to train a model on classifications,names etc...
+
