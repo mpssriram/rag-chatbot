@@ -1,23 +1,21 @@
+# System Imports 
 import ollama as LLama
-import config as cfg
 import os
-from pypdf import PdfReader
-from tool_helper import tool_helpers as tools
+import json 
 
-import json
+# Module Imports
+import config as cfg
+class RagSystem():
 
-
-class RAG_system():
-
-    def embeddings(self,text:str):
+    def create_embeddings(self,text:str):
         response = LLama.embed(
-            model = cfg.embeddings_model,
+            model = cfg.EMBEDDING_MODEL,
             input = text
         )
 
         return response['embeddings'][0]
 
-    def cosine_similarity(self,vector1, vector2):
+    def compare_cosine_similarity(self,vector1, vector2):
         dot_product = sum(a * b for a, b in zip(vector1, vector2))
         magnitude1 = sum(a ** 2 for a in vector1) ** 0.5
         magnitude2 = sum(b ** 2 for b in vector2) ** 0.5
@@ -27,7 +25,7 @@ class RAG_system():
 
         return dot_product / (magnitude1 * magnitude2)
 
-    def ingesting(self,folder_path:str):
+    def ingest_notes(self,folder_path:str):
     
             data = []
     
@@ -47,7 +45,7 @@ class RAG_system():
                                 if not paragraph:
                                     continue
     
-                                embedding = self.embeddings(paragraph)
+                                embedding = self.create_embeddings(paragraph)
     
                                 record = {
                                     'source' : filename,
@@ -63,7 +61,7 @@ class RAG_system():
                         continue
     
     
-            json_file_path = os.path.join(cfg.embedding_folder_path, 'ingested_data.json')
+            json_file_path = os.path.join(cfg.EMBEDDINGS_PATH, 'ingested_data.json')
             try:
                 with open(json_file_path, 'w', encoding='utf-8') as json_file:
                     json.dump(data, json_file, ensure_ascii=False, indent=4)
@@ -72,7 +70,7 @@ class RAG_system():
                 return f"Error saving ingested data to JSON: {e}"
 
 
-    def chunk_creator(self,text,window_size:int,overlap:int):
+    def create_chunks(self,text,window_size:int,overlap:int):
 
             result = []
             step = window_size - overlap
@@ -96,8 +94,8 @@ class RAG_system():
 
 
 if __name__ == '__main__':
-    RAG = RAG_system()
-    print(RAG.chunk_creator(['This', 'is', 'a', 'sample', 'text', 'for', 'chunking', 'and', 'testing', 'the', 'functionality'], 5, 2))
+    RAG = RagSystem()
+    print(RAG.create_chunks(['This', 'is', 'a', 'sample', 'text', 'for', 'chunking', 'and', 'testing', 'the', 'functionality'], 5, 2))
 
 
 

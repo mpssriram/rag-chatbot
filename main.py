@@ -1,11 +1,17 @@
+#System Imports
 import ollama as llama
 
+# Module Imports
 import config as cfg
 from functions import Tools as func
-from RAG_pipeline import RAG_system as rag
+from rag_pipeline import RagSystem
+
+
 memory = {}
 count = 1
-RAG = rag()
+
+
+RAG = RagSystem()
 
 
 
@@ -28,7 +34,7 @@ while True:
         }
 
         response = llama.chat(
-            model = cfg.model_name,
+            model = cfg.CHAT_MODEL,
             messages = [
                     {"role": "system","content": """You are a helpful assistant.
 

@@ -1,14 +1,17 @@
-import re
-from tool_helper import tool_helpers as tools
+# System Imports
 import ollama as LLama
+import os 
+import json 
+
+# Module Imports
 import config as cfg
-import os
-from RAG_pipeline import RAG_system as rag
-import json
+from rag_pipeline import RagSystem
+from supports import Supports
 
-RAG = rag()
+# Variables set 
+use_RAG = RagSystem()
+use_support = Supports()
 
-tool = tools()
 class Tools:
     
     def calculator(self,expression : str | None ):
@@ -43,19 +46,19 @@ class Tools:
 
     def notes_search(self,search_term : str |None):
         matches = []
-        folder_path = cfg.embedding_folder_path
+        folder_path = cfg.EMBEDDINGS_PATH
         json_file_path = os.path.join(folder_path, 'ingested_data.json')
 
         query = search_term.strip() if search_term else ""
 
-        query_embedding = RAG.embeddings(query)
+        query_embedding = use_RAG.create_embeddings(query)
 
         with open(f'{json_file_path}', 'r', encoding='utf-8') as file:
             data = json.load(file)
 
         for record in data:
 
-            similarity = RAG.cosine_similarity(query_embedding, record['embedding'])
+            similarity = use_RAG.compare_cosine_similarity(query_embedding, record['embedding'])
 
             if similarity > 0.5:
                 matches.append({
@@ -75,7 +78,7 @@ class Tools:
 
     def ollama_chat(self,content:str,input:str):
         response = LLama.chat(
-            model = cfg.model_name,
+            model = cfg.CHAT_MODEL,
             messages = [
                 {'role':'system','content':content},
                 {'role':'user','content':f'User input: {input}'}
@@ -85,20 +88,17 @@ class Tools:
         return response
 
     def pdf_chunk_convertor(self,input,file_name):
-        pages = tool.pdf_breaker(input)
+        pages = use_support.break_pdf(input)
 
         for i in range(len(pages)):
             page = pages[i]
-            result = RAG.chunk_creator(page,90,30)
+            result = use_RAG.create_chunks(page,90,30)
             for j in range(len(result)):
                 chunk = result[j]
-                tool.file_creator(file_name, chunk)
+                use_support.create_file(file_name, chunk)
 
 
-        RAG.ingesting(cfg.folder_path)
-
-
-
+        use_RAG.ingest_notes(cfg.NOTES_PATH)
         return 'stored successfully'
 
 

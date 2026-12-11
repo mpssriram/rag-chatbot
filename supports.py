@@ -1,16 +1,19 @@
-import config as cfg
+# System Imports
 from pypdf import PdfReader
 import os
 
-class tool_helpers():
+# Module Imports
+import config as cfg
 
-    def file_creator(self,file : str,content:str):
+class Supports():
+
+    def create_file(self,file : str,content:str):
         _,filed = os.path.split(file)
         filed,_ = os.path.splitext(filed)
         filed += '.txt'
 
 
-        file_path = os.path.join(cfg.pdf_storage_path, filed)
+        file_path = os.path.join(cfg.NOTES_PATH, filed)
 
         with open(file_path, 'a', encoding='utf-8') as file:
             file.write(content + '\n\n') 
@@ -18,7 +21,7 @@ class tool_helpers():
     
 
 
-    def pdf_breaker(self,input_path:str):
+    def break_pdf(self,input_path:str):
             pages = []
             
             reader = PdfReader(input_path)
