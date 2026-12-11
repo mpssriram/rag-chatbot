@@ -1,3 +1,0 @@
-rag systems are systems where a pipeline is built for a program to run for retriving relevant data from the sources given to it and send to llm for analyse and give the final output for it \
-
-agentic ai is goooood
