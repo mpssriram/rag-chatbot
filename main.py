@@ -15,6 +15,7 @@ count = 1
 # variables set 
 RAG = RagSystem()
 summary_prompt = prompts.SUMMARY_PROMPT
+main_prompt = prompts.MAIN_PROMPT
 
 
 
@@ -38,21 +39,7 @@ while True:
 
         response = client.chat.completions.create(
             model = cfg.CHAT_MODEL,
-            messages = [
-                    {"role": "system","content": """You are a helpful assistant.
-
-                                    Use notes_search ONLY when the user explicitly asks to search
-                                    their personal notes, PDFs, documents, or stored study material.
-
-                                    Use calculator when mathematical calculation is required.
-
-                                    Use convert_pdf when user gives the file and tells to store it and u need to add file_name into the input as well 
-
-                                    
-                                    For normal questions, answer directly without calling any tool.
-                                    """
-                        },
-                    {"role": "user","content": user_input}],
+            messages = [{"role": "system","content": main_prompt},{"role": "user","content": user_input}],
             tools = ToolDescription.SCHEMAS
 
             )
