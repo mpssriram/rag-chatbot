@@ -1,5 +1,4 @@
 # System Imports
-import ollama as LLama
 import os 
 import json 
 
@@ -7,6 +6,7 @@ import json
 import config as cfg
 from rag_pipeline import RagSystem
 from supports import Supports
+from llm_client import client
 
 # Variables set 
 use_RAG = RagSystem()
@@ -76,8 +76,8 @@ class Tools:
     
 
 
-    def ollama_chat(self,content:str,input:str):
-        response = LLama.chat(
+    def lm_studio(self,content:str,input:str):
+        response = client.chat.completions.create(
             model = cfg.CHAT_MODEL,
             messages = [
                 {'role':'system','content':content},
@@ -87,7 +87,7 @@ class Tools:
 
         return response
 
-    def pdf_chunk_convertor(self,input,file_name):
+    def convert_pdf(self,input : str ,file_name : str):
         pages = use_support.break_pdf(input)
 
         for i in range(len(pages)):
@@ -100,6 +100,53 @@ class Tools:
 
         use_RAG.ingest_notes(cfg.NOTES_PATH)
         return 'stored successfully'
+
+class ToolDescription:
+
+    SCHEMAS = [
+        {
+            "type" :'function',
+            "function" :{
+                "name": "calculator",
+                "description": "does simple arithmetic",
+                "parameters": {
+                    "type": "object",
+                    "properties":{
+                        "expression" : { "type": "string", 'description': " e.g 35 + 40"}},
+                    "required" : ["expression"]
+                    }
+                }
+            },
+        {
+            "type" : "function",
+            "function": {
+                "name": "convert_pdf",
+                "description":"helps in coverting pdf to notes",
+                "parameters":{
+                    "type":"object",
+                    "properties":{
+                        "input":     {"type": "string", "description": "Path to the PDF file"},
+                        "file_name": {"type": "string", "description": "e.g. notes.pdf"}},
+                    "required" : ["input","file_name"]
+    
+                }
+            }
+        },
+        {
+            "type" : "function",
+            "function": {
+                "name": "notes_search",
+                "description":"helps in searching notes",
+                "parameters":{
+                        "type":"object",
+                        "properties":{
+                                "search_term": {"type": "string", "description": "What to look for"}},
+                                "required" : ["search_term"]
+                    }
+                }}
+        ]
+
+
 
 
 

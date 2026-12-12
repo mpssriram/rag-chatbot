@@ -1,19 +1,20 @@
 # System Imports 
-import ollama as LLama
 import os
 import json 
 
 # Module Imports
 import config as cfg
+from llm_client import client 
+
 class RagSystem():
 
     def create_embeddings(self,text:str):
-        response = LLama.embed(
+        response = client.embeddings.create(
             model = cfg.EMBEDDING_MODEL,
             input = text
         )
 
-        return response['embeddings'][0]
+        return response.data[0].embedding
 
     def compare_cosine_similarity(self,vector1, vector2):
         dot_product = sum(a * b for a, b in zip(vector1, vector2))
@@ -96,6 +97,8 @@ class RagSystem():
 if __name__ == '__main__':
     RAG = RagSystem()
     print(RAG.create_chunks(['This', 'is', 'a', 'sample', 'text', 'for', 'chunking', 'and', 'testing', 'the', 'functionality'], 5, 2))
+    print(RAG.create_embeddings('hello'))
+
 
 
 
