@@ -6,13 +6,15 @@ import config as cfg
 from functions import Tools, ToolDescription
 from rag_pipeline import RagSystem
 from llm_client import client 
+import system_prompts as prompts
 
 
 memory = {}
 count = 1
 
-
+# variables set 
 RAG = RagSystem()
+summary_prompt = prompts.SUMMARY_PROMPT
 
 
 
@@ -65,7 +67,7 @@ while True:
                 if functiony:
                     argument = json.loads(tool.function.arguments)
                     tool_response = functiony(**argument)
-                    response = functions.lm_studio('You are the best formatter and summarizer of a tool response. You will summarize the tool response in a concise and clear manner. and do not print summary in the end ', f'Tool response: {tool_response}')
+                    response = functions.lm_studio(summary_prompt, f'Question : {user_input} \n Tool response: {tool_response}')
                     print(response.choices[0].message.content)
                     memory[f'tool_response{count}'] =response.choices[0].message.content
 
