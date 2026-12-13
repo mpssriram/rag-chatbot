@@ -52,8 +52,18 @@ while True:
                 functiony = available_tools.get(tool.function.name)
 
                 if functiony:
-                    argument = json.loads(tool.function.arguments)
-                    tool_response = functiony(**argument)
+                    try:
+                        argument = json.loads(tool.function.arguments)
+
+                        tool_response = functiony(**argument)
+                    except json.JSONDecodeError:
+                        tool_response = "Error:the tool arguments were not valid JSON."
+                    except TypeError as e:
+                        tool_response = f"Error:arguments for the tool for tool:{tool.function.name} : {e}"
+                    except Exception as e:
+                        tool_response = f'Error:while running the tool for tool: {tool.function.name}:{e}'
+
+                    
                     response = functions.lm_studio(summary_prompt, f'Question : {user_input} \n Tool response: {tool_response}')
                     print(response.choices[0].message.content)
                     memory[f'tool_response{count}'] =response.choices[0].message.content
