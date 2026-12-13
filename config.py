@@ -14,6 +14,6 @@ NOTES_PATH = FOLDER_PATH/"Data"/"notes"
 
 # Security 
 
-ALLOWED_PATHS = [pl.Path(r'C:\python_practice'), pl.Path(r'C:\Python_mandi'),pl.Path.home() /'Downloads', pl.Path.home() /'Documents', pl.Path.home() /'Desktop']
+PDF_ALLOWED_PATHS = [pl.Path.home() /'Downloads', pl.Path.home() /'Documents'/"Jarvis"]
 
 

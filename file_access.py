@@ -14,7 +14,7 @@ class FileAccess:
     def is_allowed_path(self, file_path):
         file_path = pl.Path(file_path).resolve()
 
-        for allowed in cfg.ALLOWED_PATHS:
+        for allowed in cfg.PDF_ALLOWED_PATHS:
             allowed = pl.Path(allowed).resolve()
 
             try:
@@ -29,7 +29,7 @@ class FileAccess:
     def find_file(self):
         matches = []
 
-        for directory in cfg.ALLOWED_PATHS:
+        for directory in cfg.PDF_ALLOWED_PATHS:
             root = pl.Path(directory)
 
             if not root.exists():
