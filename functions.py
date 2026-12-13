@@ -1,12 +1,14 @@
 # System Imports
 import os 
 import json 
+import pathlib as pl 
 
 # Module Imports
 import config as cfg
 from rag_pipeline import RagSystem
 from supports import Supports
 from llm_client import client
+from file_access import FileAccess
 
 # Variables set 
 use_RAG = RagSystem()
@@ -88,7 +90,20 @@ class Tools:
         return response
 
     def convert_pdf(self,input : str ,file_name : str):
+
+        if pl.Path(input).suffix.lower() != '.pdf':
+            return 'only PDFs can be stored currently'
+
+        if not FileAccess(file_name).is_allowed_path(input):
+            return 'that folder is not allowed'
+
+        if not pl.Path(input).exists():
+            return "File not found."
+        
         pages = use_support.break_pdf(input)
+
+
+
 
         for i in range(len(pages)):
             page = pages[i]

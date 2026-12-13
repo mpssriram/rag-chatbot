@@ -42,8 +42,11 @@ class FileAccess:
                     and path.name.lower() == self.file_name.lower()
                 ):
                     matches.append(str(path.resolve()))
+        if matches:
 
-        return matches
+            return matches
+        else:
+            return "File does not exist in allowed paths"
 
 
 if __name__ == "__main__":
