@@ -9,6 +9,7 @@ from llm_client import client
 class RagSystem():
 
     def create_embeddings(self,text:str):
+        """ Helps in creating Embeddings for the Chunks"""
         response = client.embeddings.create(
             model = cfg.EMBEDDING_MODEL,
             input = text
@@ -17,6 +18,7 @@ class RagSystem():
         return response.data[0].embedding
 
     def compare_cosine_similarity(self,vector1, vector2):
+        """ Helps in finding similarity between 2 points or Chunks"""
         dot_product = sum(a * b for a, b in zip(vector1, vector2))
         magnitude1 = sum(a ** 2 for a in vector1) ** 0.5
         magnitude2 = sum(b ** 2 for b in vector2) ** 0.5
@@ -27,6 +29,7 @@ class RagSystem():
         return dot_product / (magnitude1 * magnitude2)
 
     def ingest_notes(self,folder_path:str):
+            """Helps in converting files into Vectors"""
     
             data = []
     
@@ -72,6 +75,7 @@ class RagSystem():
 
 
     def create_chunks(self,text,window_size:int,overlap:int):
+            """Helps in breaking down of huge paragraphs to small ones"""
 
             result = []
             step = window_size - overlap

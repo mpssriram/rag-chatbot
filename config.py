@@ -15,5 +15,11 @@ NOTES_PATH = FOLDER_PATH/"Data"/"notes"
 # Security 
 
 PDF_ALLOWED_PATHS = [pl.Path.home() /'Downloads', pl.Path.home() /'Documents'/"Jarvis"]
+APPLICATION_PATH = pl.Path.home()/'AppData'/'Local'/'Programs'
+SYSTEM_PATH = pl.Path(r'C:/Windows/System32')
+ALLOWED_APPLICATIONS = {'vs code': APPLICATION_PATH/'Microsoft VS Code'/'code.exe',
+                        'calculator': SYSTEM_PATH/'calc.exe',
+                        'notepad': SYSTEM_PATH/'notepad.exe'}
+
 
 

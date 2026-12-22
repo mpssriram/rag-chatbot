@@ -22,10 +22,11 @@ main_prompt = prompts.MAIN_PROMPT
 
 while True:
 
-    user_input = input("Enter your input: ")
+    user_input = input("Enter your input: ").lower()
     memory[f'user_query{count}'] = user_input
     
-    if user_input.lower() == 'exit':
+    if user_input == 'exit':
+        print('Goodbye')
         break
     else:
         functions = Tools()
@@ -34,13 +35,15 @@ while True:
         available_tools = {
             'calculator': functions.calculator,
             'notes_search': functions.notes_search,
-            'convert_pdf':functions.convert_pdf
+            'convert_pdf':functions.convert_pdf,
+            'open_tools' :functions.open_tools
         }
 
         response = client.chat.completions.create(
             model = cfg.CHAT_MODEL,
             messages = [{"role": "system","content": main_prompt},{"role": "user","content": user_input}],
-            tools = ToolDescription.SCHEMAS
+            tools = ToolDescription.SCHEMAS,
+            temperature=0.2
 
             )
 

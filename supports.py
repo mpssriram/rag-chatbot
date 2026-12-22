@@ -8,6 +8,7 @@ import config as cfg
 class Supports():
 
     def create_file(self,file : str,content:str):
+        """ Helps in creating a file"""
         _,filed = os.path.split(file)
         filed,_ = os.path.splitext(filed)
         filed += '.txt'
@@ -22,6 +23,7 @@ class Supports():
 
 
     def break_pdf(self,input_path:str):
+            """ Helps in extracting info from pdfs"""
             pages = []
             
             reader = PdfReader(input_path)

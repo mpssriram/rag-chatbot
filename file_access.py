@@ -12,6 +12,7 @@ class FileAccess:
 
 
     def is_allowed_path(self, file_path):
+        "Verifies if a path is valid inside the Allowed Paths"
         file_path = pl.Path(file_path).resolve()
 
         for allowed in cfg.PDF_ALLOWED_PATHS:
@@ -27,6 +28,7 @@ class FileAccess:
 
 
     def find_file(self):
+        " helps in finding files in the laptop"
         matches = []
 
         for directory in cfg.PDF_ALLOWED_PATHS:
