@@ -20,6 +20,8 @@ SYSTEM_PATH = pl.Path(r'C:/Windows/System32')
 ALLOWED_APPLICATIONS = {'vs code': APPLICATION_PATH/'Microsoft VS Code'/'code.exe',
                         'calculator': SYSTEM_PATH/'calc.exe',
                         'notepad': SYSTEM_PATH/'notepad.exe'}
+ALLOWED_STORE_APPS = {'claude' : 'Claude_pzs8sxrjxfjjc!Claude',
+                      'chatgpt': 'OpenAI.Codex_2p2nqsd0c76g0!App'}
 
 
 

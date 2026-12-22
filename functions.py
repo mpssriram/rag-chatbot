@@ -155,6 +155,13 @@ class Tools:
                 return f'Opened {user_input}'
             except FileNotFoundError:
                 return "Error : File could not be found"
+        elif user_input in cfg.ALLOWED_STORE_APPS:
+            try:
+                
+                os.startfile(fr'shell:AppsFolder\{cfg.ALLOWED_STORE_APPS[f'{user_input}']}')
+                return f'Opened {user_input}'
+            except FileNotFoundError:
+                return 'Error :  File could not be found'
         else:
             return "Error : Permission not granted"
 class ToolDescription:
@@ -210,7 +217,7 @@ class ToolDescription:
                 'parameters':{
                     'type':'object',
                     'properties':{
-                        'user_input' : {'type' : 'string', 'description' : 'Application name i.e VS code', 'enum' : list(cfg.ALLOWED_APPLICATIONS.keys())}},
+                        'user_input' : {'type' : 'string', 'description' : 'Application name i.e VS code', 'enum' : list(cfg.ALLOWED_APPLICATIONS.keys()) + list(cfg.ALLOWED_STORE_APPS)}},
                         'required' : ['user_input']
                 }
             }
